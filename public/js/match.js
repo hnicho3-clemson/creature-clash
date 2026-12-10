@@ -705,7 +705,7 @@ function buildAbilityBar(){H.abil.innerHTML='';abSlots=[];const p=match.player;c
   p.attacks.forEach((a,i)=>{const d=document.createElement('div');d.className='ab';d.innerHTML='<div class="cd"></div><div class="cdn"></div><span class="an">'+esc(a.name)+'</span><kbd>'+(isCoarse?'Atk '+(i+1):(i<2?keysLbl[i]+' / ':'')+keyName(A11Y.keys['atk'+(i+1)]))+'</kbd>';H.abil.appendChild(d);abSlots.push({el:d,cd:d.querySelector('.cd'),n:d.querySelector('.cdn'),get:()=>[p.cds[i],a.cd]});});
   const sp=SPECIALS[p.special];if(sp){const d=document.createElement('div');d.className='ab special';d.innerHTML='<div class="cd"></div><div class="cdn"></div><span class="an">'+esc(sp.name)+'</span><kbd>'+(isCoarse?'Special':keyName(A11Y.keys.special))+'</kbd>';H.abil.appendChild(d);abSlots.push({el:d,cd:d.querySelector('.cd'),n:d.querySelector('.cdn'),get:()=>[p.specCd,sp.cd]});}
   for(const k in cache)delete cache[k];
-  setText(H.name,'nm',p.d.name);setText(H.role,'role',p.st.styleAuto?p.st.role:STYLES[p.st.style].name);
+  setText(H.name,'nm',p.d.name);setText(H.role,'role',p.st.styleAuto?roleName(p.st.role):STYLES[p.st.style].name);
   $$('#tbtns .tb').forEach(b=>{const a=b.dataset.act;if(a.startsWith('atk')){const at=p.attacks[+a.slice(3)];b.hidden=!at;if(at)b.textContent=at.name.split(' ').pop();}else if(a==='spec'){b.hidden=!sp;if(sp)b.textContent=sp.name.split(' ').pop();}});}
 function updateHUD(dt){
   setText(H.dna,'dna',String(progress.dna));setText(H.lv,'lv',String(progress.level));const xpf=(progress.xp/xpNeeded(progress.level)*100).toFixed(1)+'%';if(cache.xpf!==xpf){cache.xpf=xpf;H.xp.style.width=xpf;}

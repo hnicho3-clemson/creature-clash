@@ -34,6 +34,8 @@ This version aims for the look of the Unreal Engine 5 Ocarina of Time fan remake
 
 ## Deploy on Vercel (one-time setup)
 
+> Not in use right now: Creature Clash runs locally as a guest game (see *Play locally*). Opened from a file or a plain local server, the menu simply says progress saves in this browser. These steps are kept for reference in case it is ever hosted with accounts.
+
 1. **Import the repo.** In Vercel, choose *Add New → Project*, pick this GitHub repo, and deploy with the default settings. The first deploy works as a guest-only game until the steps below are done.
 2. **Add a database.** In the project, open *Storage → Create Database → Neon (Postgres)* and connect it to the project. This adds `DATABASE_URL` automatically.
 3. **Create the tables.** In Vercel, open *Storage*, click your database, then *Open in Neon*. In Neon, open *SQL Editor*, paste the whole contents of `db/schema.sql`, and click *Run*. Check *Tables* shows `users`, `sessions`, `user_codes`, `rate_limits`, `saves`, `matches`, `daily_stats` and `error_reports`. Running it again is harmless.

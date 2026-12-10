@@ -49,6 +49,7 @@ function renderAccountChip() {
   if (Cloud.state === 'loading') { text.textContent = 'Checking your account…'; btn.hidden = true; return; }
   btn.hidden = false;
   if (Cloud.on) { text.textContent = ''; const b = document.createElement('b'); b.textContent = Cloud.user.username; text.append('Saving online as ', b); btn.textContent = 'Account'; btn.href = '/account'; }
+  else if (Cloud.state === 'local') { text.textContent = 'Playing as a guest. Progress saves in this browser.'; btn.hidden = true; }
   else if (Cloud.state === 'offline') { text.textContent = "Couldn't reach the server. Playing as a guest; progress stays in this browser."; btn.textContent = 'Try again'; btn.href = '/'; }
   else { text.textContent = 'Playing as a guest. Progress stays in this browser.'; btn.textContent = 'Save online'; btn.href = '/signin'; }
 }
@@ -175,7 +176,8 @@ async function cloudInit() {
   renderAccountChip();
   let me;
   try { me = await cloudApi('/api/me'); }
-  catch (e) { Cloud.state = 'offline'; renderAccountChip(); return; }
+  // No account server here (opened from a file or a plain static server): play as a guest, no error.
+  catch (e) { Cloud.state = (e.status === 404 || e.status === 405 || e.status === 501 || location.protocol === 'file:') ? 'local' : 'offline'; renderAccountChip(); return; }
   if (!me.user) { Cloud.state = 'guest'; renderAccountChip(); return; }
   try {
     let save = await cloudApi('/api/save');

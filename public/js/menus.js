@@ -83,10 +83,10 @@ function buildOptions(){
 function selectBuildChoice(key,design){build.choiceKey=key;build.choice=clone(design);if(key.startsWith('slot')){progress.lastSlot=+key.slice(4);saveProgress();}}
 function renderBuild(){
   if(!build)return;const opts=buildOptions();
-  $('#bList').innerHTML=opts.map(o=>'<button class="bopt'+(o.key===build.choiceKey?' sel':'')+(o.ok?'':' bad')+'" data-key="'+o.key+'"'+(o.ok?'':' aria-disabled="true"')+'><img alt="" src="'+Portrait.design(o.design)+'"><span><b>'+esc(o.design.name)+'</b><small>'+esc(o.label)+' · '+(()=>{const q=calcStats(o.design);return q.styleAuto?q.role:STYLES[q.style].name+' style';})()+'</small>'+(o.ok?'':'<small class="why">'+esc(o.why)+'</small>')+'</span></button>').join('');
+  $('#bList').innerHTML=opts.map(o=>'<button class="bopt'+(o.key===build.choiceKey?' sel':'')+(o.ok?'':' bad')+'" data-key="'+o.key+'"'+(o.ok?'':' aria-disabled="true"')+'><img alt="" src="'+Portrait.design(o.design)+'"><span><b>'+esc(o.design.name)+'</b><small>'+esc(o.label)+' · '+(()=>{const q=calcStats(o.design);return q.styleAuto?roleName(q.role):STYLES[q.style].name+' style';})()+'</small>'+(o.ok?'':'<small class="why">'+esc(o.why)+'</small>')+'</span></button>').join('');
   $$('#bList .bopt').forEach(b=>b.addEventListener('click',()=>{const o=opts.find(x=>x.key===b.dataset.key);if(!o)return;if(!o.ok){sfx('deny');return;}sfx('ui');selectBuildChoice(o.key,o.design);renderBuild();}));
   const d=build.choice;const st=calcStats(d);
-  $('#bPick').innerHTML='<img class="bigpor" alt="" src="'+Portrait.design(d)+'"><div class="bpname">'+esc(d.name)+'</div><div class="chiprow"><span class="chip role">'+st.role+'</span>'+(st.special?'<span class="chip sp">'+SPECIALS[st.special].name+'</span>':'')+st.attacks.map(a=>'<span class="chip">'+esc(a.name)+'</span>').join('')+'</div>'+statBars(st)+
+  $('#bPick').innerHTML='<img class="bigpor" alt="" src="'+Portrait.design(d)+'"><div class="bpname">'+esc(d.name)+'</div><div class="chiprow"><span class="chip role">'+roleName(st.role)+'</span>'+(st.special?'<span class="chip sp">'+SPECIALS[st.special].name+'</span>':'')+st.attacks.map(a=>'<span class="chip">'+esc(a.name)+'</span>').join('')+'</div>'+statBars(st)+
     '<div class="bstyle" role="group" aria-label="Play style"><span class="lbl">Play style</span><div class="bsty">'+['auto'].concat(STYLE_IDS).map(id=>{const on=id==='auto'?st.styleAuto:(!st.styleAuto&&st.style===id);return '<button data-bsty="'+id+'" aria-pressed="'+on+'">'+styleIcon(id)+(id==='auto'?'Auto':esc(STYLES[id].name))+'</button>';}).join('')+'</div>'+
     '<p class="bperk">'+esc(STYLES[st.style].name)+(st.styleAuto?' (auto)':'')+' · '+esc(STYLES[st.style].perkText)+'</p></div>';
   $$('#bPick [data-bsty]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.bsty;const d2=build.choice;if(id==='auto')delete d2.style;else d2.style=id;sfx('ui');
@@ -96,7 +96,7 @@ function renderBuild(){
   renderBuildTeams();
 }
 function renderBuildTeams(){
-  const card=(b,sil)=>'<div class="tmate">'+(sil===2?'<div class="qmark" aria-hidden="true">?</div>':'<img alt="" class="'+(sil?'sil':'')+'" src="'+Portrait.design(b.design,!!sil)+'">')+'<span><b>'+esc(sil===2?'Unknown':b.name)+'</b><small>'+(sil?(sil===2?'Hidden until the last 15 s':'Silhouette'):calcStats(b.design).role+' · '+esc(b.design.name))+'</small></span><i class="rdy'+(b.ready?' on':'')+'">'+(b.ready?'Ready':'Building')+'</i></div>';
+  const card=(b,sil)=>'<div class="tmate">'+(sil===2?'<div class="qmark" aria-hidden="true">?</div>':'<img alt="" class="'+(sil?'sil':'')+'" src="'+Portrait.design(b.design,!!sil)+'">')+'<span><b>'+esc(sil===2?'Unknown':b.name)+'</b><small>'+(sil?(sil===2?'Hidden until the last 15 s':'Silhouette'):roleName(calcStats(b.design).role)+' · '+esc(b.design.name))+'</small></span><i class="rdy'+(b.ready?' on':'')+'">'+(b.ready?'Ready':'Building')+'</i></div>';
   $('#bBlue').innerHTML='<div class="tmate me"><img alt="" src="'+Portrait.design(build.choice)+'"><span><b>You</b><small>'+esc(build.choice.name)+'</small></span><i class="rdy'+(build.ready?' on':'')+'">'+(build.ready?'Ready':'Building')+'</i></div>'+build.bots.filter(b=>b.team==='blue').map(b=>card(b,0)).join('');
   $('#bRed').innerHTML=build.bots.filter(b=>b.team==='red').map(b=>card(b,build.revealed?1:2)).join('');
 }
@@ -356,7 +356,7 @@ function renderStats(){
   const sty=STYLES[st.style];
   const styleBox='<div class="stylebox"><div class="styhead">'+styleIcon(st.style)+'<b>'+esc(sty.name)+'</b><small>'+(st.styleAuto?'Auto':'Play style')+'</small><button class="btn small ghost" id="wsStyleGo">Change</button></div><p>'+esc(sty.perkText)+'</p>'+
     (!st.styleAuto&&ROLE_STYLE[st.role]!==st.style?'<p class="stymis">Your parts play more like a '+esc(STYLES[ROLE_STYLE[st.role]].name)+'. The perk still applies.</p>':'')+'</div>';
-  $('#wsStats').innerHTML=styleBox+'<div class="mehead"><span class="chip role">'+st.role+'</span>'+(st.special?'<span class="chip sp">'+SPECIALS[st.special].name+'</span>':'<span class="chip dim">No special</span>')+'</div>'+statBars(st)+
+  $('#wsStats').innerHTML=styleBox+'<div class="mehead"><span class="chip role">'+roleName(st.role)+'</span>'+(st.special?'<span class="chip sp">'+SPECIALS[st.special].name+'</span>':'<span class="chip dim">No special</span>')+'</div>'+statBars(st)+
     '<div class="sect">Budget</div>'+bar('Weight',st.weight,BUDGET.weight)+bar('Complexity',st.complexity,BUDGET.complexity)+bar('Parts',st.partCount,BUDGET.parts)+
     '<div class="sect">Attacks</div><div class="chiprow">'+st.attacks.map(a=>'<span class="chip">'+esc(a.name)+'</span>').join('')+'</div>'+
     (st.armor||st.thorns||st.glide||st.jump>1||st.kbResist<1?'<div class="sect">Traits</div><div class="chiprow">'+(st.armor?'<span class="chip">Armored</span>':'')+(st.thorns?'<span class="chip">Thorns '+st.thorns.toFixed(0)+'</span>':'')+(st.glide?'<span class="chip">Glides</span>':'')+(st.jump>1?'<span class="chip">Big jumps</span>':'')+(st.kbResist<1?'<span class="chip">Knockback resist</span>':'')+'</div>':'')+
@@ -545,7 +545,7 @@ $('#tdBot').addEventListener('click',()=>{if(!match||match.mode!=='test')return;
    ========================================================= */
 function showDeathScreen(k){
   cam.cine=null;const p=match.player;$('#dCaption').textContent=pick(CAPTIONS);
-  $('#dKiller').innerHTML=k?'Eliminated by <b>'+esc(k.name)+'</b>, '+esc(k.st.role.toLowerCase())+', after '+fmtTime(match.time)+' of battle.':'Eliminated after '+fmtTime(match.time)+' of battle.';
+  $('#dKiller').innerHTML=k?'Eliminated by <b>'+esc(k.name)+'</b>, '+esc(roleName(k.st.role).toLowerCase())+', after '+fmtTime(match.time)+' of battle.':'Eliminated after '+fmtTime(match.time)+' of battle.';
   $('#dStats').innerHTML=[[p.kills,'Kills'],[Math.round(p.dmgDealt),'Damage'],[p.nestsKilled,'Trees'],[fmtTime(match.time),'Survived']].map(([v,k])=>'<div class="stat"><div class="v">'+v+'</div><div class="k">'+k+'</div></div>').join('');
   $('#dEarn').innerHTML=earnChips();$('#death').hidden=false;
 }
@@ -558,7 +558,7 @@ function showResults(){
   const t=$('#rTitle');t.textContent=match.winner?(won?'Victory':'Defeat'):'Draw';t.className='restitle '+(match.winner?(won?'win':'lose'):'draw');
   $('#rReason').textContent=match.reason;$('#rBiome').textContent=world.map.biome.name+' · seed '+world.seed;
   let h='<tr><th>Creature</th><th>Role</th><th>Kills</th><th>Damage</th><th>Trees</th><th>Status</th></tr>';
-  for(const c of world.creatures.slice().sort((a,b)=>a.team===b.team?b.kills-a.kills:a.team==='blue'?-1:1)){h+='<tr class="'+c.team+(c.isPlayer?' me':'')+'"><td>'+esc(c.isPlayer?'You ('+c.d.name+')':c.name)+'</td><td>'+c.st.role+'</td><td>'+c.kills+'</td><td>'+Math.round(c.dmgDealt)+'</td><td>'+c.nestsKilled+'</td><td class="'+(c.state==='dead'?'dead':'')+'">'+(c.state==='dead'?'Fossil':'Alive')+'</td></tr>';}
+  for(const c of world.creatures.slice().sort((a,b)=>a.team===b.team?b.kills-a.kills:a.team==='blue'?-1:1)){h+='<tr class="'+c.team+(c.isPlayer?' me':'')+'"><td>'+esc(c.isPlayer?'You ('+c.d.name+')':c.name)+'</td><td>'+roleName(c.st.role)+'</td><td>'+c.kills+'</td><td>'+Math.round(c.dmgDealt)+'</td><td>'+c.nestsKilled+'</td><td class="'+(c.state==='dead'?'dead':'')+'">'+(c.state==='dead'?'Fossil':'Alive')+'</td></tr>';}
   $('#rBoard').innerHTML=h;$('#rEarn').innerHTML=earnChips();$('#rNew').textContent='Play again';$('#rMenu').textContent='Main menu';$('#results').hidden=false;decorateResults();
 }
 /* results pop-in: a win gets the celebration layout (card to the side, the dance stays visible), bouncing title letters and staggered rows */

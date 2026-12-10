@@ -21,7 +21,7 @@ const CAMPAIGN=[
     setup(m){placeAt(m.player,-10,mz(-10),Math.PI/2);m.cs={n:0};for(let i=0;i<3;i++){const s=spawnNeutral('critter',4+i*4,mz(4+i*4)+(i-1)*5,world.map.biome);s.noRespawn=true;}},
     objective:m=>'Defeat the Snorflets · '+m.cs.n+' of 3',
     on(m,t,d){if(t==='neutral'&&d.by===m.player&&d.n.type==='critter'){m.cs.n++;if(m.cs.n>=3)return 'win';}}},
-  {id:'egg',name:'Crack an Egg',xp:80,time:120,biome:'autumn',lesson:'Life Trees and dodging',desc:'Wither the enemy Life Tree before time runs out. Life Trees fling sap, so dodge it with Shift.',
+  {id:'egg',name:'Wither a Tree',xp:80,time:120,biome:'autumn',lesson:'Life Trees and dodging',desc:'Wither the enemy Life Tree before time runs out. Life Trees fling sap, so dodge it with Shift.',
     setup(m){placeAt(m.player,-12,mz(-12),Math.PI/2);m.cs={nest:addNest({team:'red',lane:0,x:14,z:mz(14),main:false,outer:true},700)};},
     objective:()=>'Wither the red Life Tree',
     on(m,t,d){if(t==='nest'&&d.nest===m.cs.nest)return 'win';}},

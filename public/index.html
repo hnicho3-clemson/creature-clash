@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Creature Clash: Spirits of the Enchanted Forest</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" referrerpolicy="no-referrer" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Fredoka:wght@500;600;700&display=swap">
@@ -777,6 +778,64 @@ body.rm #results .sheet,body.rm #results *{animation:none!important}
 .panel{border-radius:22px 18px 24px 16px}
 .btn{border-radius:18px 22px 16px 20px}
 .playbig{border-radius:28px 34px 26px 32px}
+/* ---------- QA pass (Dec 2026): spacing, fit and readability ---------- */
+/* main menu fits a 900px-tall window without scrolling */
+.home{box-sizing:border-box}
+@media (max-height:960px) and (min-width:821px){.home{gap:10px;padding-block:max(10px,env(safe-area-inset-top,0px)) 10px}.logosvg{width:clamp(220px,21vw,330px)}.bigcard.play{min-height:136px;padding-top:28px;padding-bottom:14px}.bigcard.build,.bigcard.chal{min-height:150px}.cardcol,.cardrow{gap:12px}.bigcard.quick{min-height:72px}.homefoot{gap:8px}.tip{padding:9px 18px;font-size:15px}}
+@media (max-height:780px) and (min-width:821px){.bigcard.play .bc-text>b{font-size:clamp(36px,4vw,52px)}.bigcard.build,.bigcard.chal{min-height:128px}.statsline{display:none}}
+/* small card titles never run under the creature picture */
+.bigcard.build,.bigcard.chal{container-type:inline-size}
+.bigcard.build .bc-text>b,.bigcard.chal .bc-text>b{font-size:clamp(20px,9cqi,30px);white-space:nowrap}
+.bigcard.build .bc-text>span,.bigcard.chal .bc-text>span{max-width:62%}
+.bigcard.build .bc-art,.bigcard.chal .bc-art{width:clamp(96px,48%,160px);height:auto;max-width:none;aspect-ratio:1;right:-12px;top:14px}
+.bigcard.quick .bc-text>span:not(.bc-kicker){max-width:none}
+/* battle top bar: team names and fossil counts sit on their own backing so they read over any scenery */
+.teamside{padding:6px 10px;border-radius:12px;background:rgba(10,18,14,.72);border:1px solid rgba(228,244,214,.16);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.tname{font-size:11px;font-weight:700;letter-spacing:.2em;text-shadow:0 1px 2px #000}
+.teamside.blue .tname{color:#9cc8ff}.teamside.red .tname{color:#ffa0a0}
+.deaths{font-size:12px;color:#dfe8d8}
+#biomeName{font-size:11px}
+/* pause button no longer overlaps the Sunlight card */
+#topleft{box-sizing:border-box;width:178px;min-width:178px}
+#pauseBtn{left:calc(198px + env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:center}
+@media (max-width:820px),(max-height:520px){#topleft{width:auto;min-width:0}#pauseBtn{left:auto}}
+#hpText{color:#fff;font-size:12px;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}
+/* pause sheet: the open-question tags are small inline labels (not gallery tiles), and the buttons stay in reach */
+.opt .sg{display:inline-block;position:static;background:none;padding:1px 6px;margin-left:8px;font-size:10px;font-weight:700;text-transform:uppercase;border-radius:6px;vertical-align:2px;color:var(--gold);border:1px solid rgba(242,200,107,.45)}
+.opt .sg.oq{color:#ffb3d9;border-color:rgba(255,160,210,.45)}
+body:not(.devmode) .devonly{display:none!important}
+#pause .sheet>.row,#a11y .sheet>.row{position:sticky;bottom:-22px;margin:0 -26px -22px;padding:14px 26px 18px;background:linear-gradient(180deg,rgba(14,24,18,0),rgba(12,22,17,.98) 22px);border-radius:0 0 18px 18px;z-index:2}
+/* how-to sheet: even spacing under the Controls heading */
+#howto h2:not(.sheettitle){margin:4px 0 0}#controlsText{margin:0;line-height:2}#howto .note{margin:0}
+/* workshop: the preview buttons sit centred between the two side panels */
+@media (min-width:821px){#wsViewBtns{left:calc(360px + env(safe-area-inset-left,0px));right:calc(340px + env(safe-area-inset-right,0px));justify-content:center}}
+.slot span{font-size:10px}.slot em{font-size:10px}
+/* labels that were 9-10px */
+.bstyle .lbl,.tmate .rdy,.sect,.plfam{font-size:11px!important}
+/* tap targets: chips and play-style buttons reach 32px on touch screens */
+@media (pointer:coarse){.chip,.bsty button,#wsPal .chip{min-height:34px;padding-top:6px;padding-bottom:6px}.plb{min-width:36px;min-height:36px}}
+.bsty button{min-height:30px}
+/* workshop preview buttons stay readable over the 3D view */
+#wsStatsToggle,#wsViewBtns .btn{background:rgba(14,24,18,.88);border-color:rgba(228,244,214,.35);color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+/* phones: compact top bar, no overlaps between the HUD pieces */
+@media (max-width:820px){
+  .teamside{padding:4px 6px;border-radius:9px}
+  #clock{min-width:0;padding:6px 10px}#biomeName{display:none}#timer{font-size:19px}
+  #topleft{width:150px;min-width:150px}
+  #pauseBtn{left:calc(168px + env(safe-area-inset-left,0px));right:auto;top:calc(64px + env(safe-area-inset-top,0px))}
+}
+@media (max-width:480px){
+  .pip{width:8px;height:8px}.pip.main{width:11px;height:11px}.pips{gap:3px}#topbar{gap:6px}
+  #meRole{display:none}#mecard{width:180px}
+  #tbtns{bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+  /* main menu: the four status chips share two short rows so the Play card is on the first screen */
+  .homebar{gap:10px}.homechips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .homechips .pchip,.homechips .roundbtn{min-height:48px;padding:6px 10px;gap:8px;justify-content:flex-start}
+  .homechips .pico,.homechips .roundbtn svg{width:30px;height:30px}
+  .homechips .pc-t b{font-size:18px}.homechips .xpbar{display:none}
+  .home{gap:14px}
+  .stagehole{min-height:24vh!important}
+}
 </style>
 <a class="skip" href="#mPlay">Skip to main menu</a>
 <canvas id="gl" tabindex="0" aria-label="Game view"></canvas>
@@ -883,7 +942,7 @@ body.rm #results .sheet,body.rm #results *{animation:none!important}
       <p class="tip"><b>Tip!</b> <span id="mTip"></span></p>
       <div class="row"><button class="btn ghost small" id="mHowto">How to play</button><button class="btn ghost small" id="mIntro">Watch the intro</button></div>
       <p class="statsline"><span id="mXpText"></span> · <span id="mParts"></span> · <span id="mRecord"></span></p>
-      <div class="acct" id="mAcct" role="status"><span id="mAcctText">Checking your account…</span><a class="btn ghost small" id="mAcctBtn" href="/signin" hidden>Save online</a><span class="acctlinks"><a href="/privacy">Privacy</a> · <a href="/terms">Rules</a></span></div>
+      <div class="acct" id="mAcct" role="status"><span id="mAcctText">Checking your account…</span><a class="btn ghost small" id="mAcctBtn" href="/signin" hidden>Save online</a><span class="acctlinks"><a href="privacy.html">Privacy</a> · <a href="terms.html">Rules</a></span></div>
     </footer>
   </div>
 </div>
@@ -960,13 +1019,13 @@ body.rm #results .sheet,body.rm #results *{animation:none!important}
 <div id="pause" class="overlay" hidden>
   <div class="sheet panel">
     <div class="eyebrow">Paused</div>
-    <h2>Match settings</h2>
+    <h2>Settings</h2>
     <div class="opts">
-      <div class="sect">Open questions (owner to decide)</div>
-      <label class="opt"><input type="checkbox" id="optTimer"><div><b>Timer is a hard limit<span class="sg oq">open question</span></b><span>At 10:00, trees withered then fewer deaths decide the winner.</span></div></label>
-      <label class="opt"><input type="checkbox" id="optMain"><div><b>Great Tree needs a cleared lane<span class="sg">suggestion</span></b><span>A Great Tree can only be hit after one of that team's lanes loses both Life Trees.</span></div></label>
-      <label class="opt"><input type="checkbox" id="optFinish"><div><b>Downed creatures can be finished off<span class="sg">suggestion</span></b><span>Hitting a downed enemy kills it instead of waiting out the revive timer.</span></div></label>
-      <label class="opt"><input type="checkbox" id="optSpit"><div><b>Life Trees fling sap at enemies<span class="sg">suggestion</span></b><span>Makes trees defend themselves like towers.</span></div></label>
+      <div class="sect devonly">Open questions (owner to decide)</div>
+      <label class="opt devonly"><input type="checkbox" id="optTimer"><div><b>Timer is a hard limit<span class="sg oq">open question</span></b><span>At 10:00, trees withered then fewer deaths decide the winner.</span></div></label>
+      <label class="opt devonly"><input type="checkbox" id="optMain"><div><b>Great Tree needs a cleared lane<span class="sg">suggestion</span></b><span>A Great Tree can only be hit after one of that team's lanes loses both Life Trees.</span></div></label>
+      <label class="opt devonly"><input type="checkbox" id="optFinish"><div><b>Downed creatures can be finished off<span class="sg">suggestion</span></b><span>Hitting a downed enemy kills it instead of waiting out the revive timer.</span></div></label>
+      <label class="opt devonly"><input type="checkbox" id="optSpit"><div><b>Life Trees fling sap at enemies<span class="sg">suggestion</span></b><span>Makes trees defend themselves like towers.</span></div></label>
       <div class="sect">Graphics and sound</div>
       <label class="opt"><input type="checkbox" id="optBloom"><div><b>Glow and bloom</b><span>Turn off if the game stutters.</span></div></label>
       <label class="opt"><input type="checkbox" id="optAO"><div><b>Ambient occlusion</b><span>Soft shading in creases and under trees. Turn off if the game stutters.</span></div></label>
