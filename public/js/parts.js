@@ -105,6 +105,7 @@ const STYLES={
 };
 const STYLE_IDS=Object.keys(STYLES);
 const ROLE_STYLE={Tank:'tank',Bruiser:'bruiser',Spitter:'spitter',Support:'support',Scout:'scout',Allrounder:'allrounder'};
+const roleName=r=>r==='Allrounder'?'All-rounder':r;// display spelling, matches the play style name
 
 /* ---------- designs ---------- */
 const PATTERNS=['spots','stripes','belly','plain','hood','skirt'];

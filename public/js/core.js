@@ -27,6 +27,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:Sec.p
 const SaveKey=name=>'dev_cc_'+name;
 // Developer tools (console, debug hooks) only when the page is opened with #dev at the end of its link.
 const DEV_BUILD=(()=>{try{return location.hash==='#dev';}catch(e){return false;}})();
+if(DEV_BUILD)document.body.classList.add('devmode');// shows dev-only settings such as the open design questions
 /* accessibility settings (UI in a11y.js) */
 const A11Y_DEFAULT={uiScale:1,contrast:false,palette:'default',reduceMotion:!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),flashes:true,captions:false,announce:true,gameSpeed:1,aimAssist:false,autoLock:false,toggleRevive:false,toggleGlide:false,sens:1,invertY:false,welcomed:false,
   keys:{forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',jump:'Space',dodge:'ShiftLeft',special:'KeyQ',revive:'KeyE',lock:'Tab',atk1:'Digit1',atk2:'Digit2',atk3:'Digit3',atk4:'Digit4',pause:'KeyP'}};
